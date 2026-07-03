@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Book an Orthopaedic Consultation | OrthoNow</title>
+
+<meta
+    name="description"
+    content="Get an expert orthopaedic opinion for persistent knee or back pain. Book a consultation with OrthoNow in Bengaluru."
+>
+
+<meta
+    name="theme-color"
+    content="#0F4C81"
+>
+
+<style>
+
+
+:root{
+
+    --primary:#1a810f;
+    --primary-dark:#09365B;
+
+    --accent:#0dd898;
+
+    --surface:#FFFFFF;
+
+    --background:#F5F7FA;
+
+    --border:#D9E2EC;
+
+    --text:#1F2933;
+
+    --muted:#7d93a8;
+
+    --radius:14px;
+
+    --shadow:
+        0 8px 18px rgba(0,0,0,.06);
+
+    --container:1120px;
+
+    --space-xs:.5rem;
+    --space-sm:.85rem;
+    --space-md:1.25rem;
+    --space-lg:2rem;
+    --space-xl:3rem;
+
+}
+
+/* ========================= */
+
+*,
+*::before,
+*::after{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    margin:0;
+
+    font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+    color:var(--text);
+
+    background:var(--background);
+
+    line-height:1.6;
+
+    text-rendering:optimizeLegibility;
+
+    -webkit-font-smoothing:antialiased;
+
+}
+
+img{
+    max-width:100%;
+}
+
+button,
+input{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+.container{
+
+    width:min(
+        calc(100% - 2rem),
+        var(--container)
+    );
+
+    margin-inline:auto;
+
+}
+
+/* ========================= */
+
+.skip-link{
+
+    position:absolute;
+
+    left:-9999px;
+
+}
+
+.skip-link:focus{
+
+    left:1rem;
+    top:1rem;
+
+    background:#f7cfcf;
+
+    padding:.75rem;
+
+    z-index:100;
+
+}
+
+/* ========================= */
+
+header{
+
+    background:#fff;
+
+    border-bottom:1px solid var(--border);
+
+}
+
+.nav{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    min-height:70px;
+
+}
+
+.logo{
+
+    font-weight:700;
+
+    font-size:1.25rem;
+
+    color:var(--primary);
+
+}
+
+.location{
+
+    color:var(--muted);
+
+    font-size:.95rem;
+
+}
+
+/* ========================= */
+
+.hero{
+
+    padding:
+
+        2rem
+        0
+        3rem;
+
+}
+
+.hero-grid{
+
+    display:grid;
+
+    gap:2rem;
+
+}
+
+.hero-copy h1{
+
+    margin:0;
+
+    font-size:clamp(
+        2rem,
+        6vw,
+        3.25rem
+    );
+
+    line-height:1.15;
+
+}
+
+.hero-copy p{
+
+    margin-top:1rem;
+
+    font-size:1.05rem;
+
+    color:var(--muted);
+
+}
+
+.highlights{
+
+    list-style:none;
+
+    margin:
+
+        1.5rem
+        0
+        0;
+
+    padding:0;
+
+    display:grid;
+
+    gap:.85rem;
+
+}
+
+.highlights li{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:.75rem;
+
+}
+
+.check{
+
+    color:var(--accent);
+
+    font-weight:700;
+
+}
+
+/* ========================= */
+
+.card{
+
+    background:#fff;
+
+    border-radius:var(--radius);
+
+    padding:1.5rem;
+
+    box-shadow:var(--shadow);
+
+    border:1px solid var(--border);
+
+}
+
+.card h2{
+
+    margin-top:0;
+
+    font-size:1.35rem;
+
+}
+
+.card p{
+
+    color:var(--muted);
+
+    margin-bottom:1.4rem;
+
+}
+
+/* ========================= */
+
+.form-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    margin-bottom:1rem;
+
+}
+
+label{
+
+    margin-bottom:.45rem;
+
+    font-weight:600;
+
+}
+
+input{
+
+    width:100%;
+
+    min-height:50px;
+
+    border:1px solid var(--border);
+
+    border-radius:10px;
+
+    padding:.8rem;
+
+    background:#fff;
+
+}
+
+input:focus{
+
+    outline:3px solid rgba(15,76,129,.18);
+
+    border-color:var(--primary);
+
+}
+
+.error{
+
+    color:#B00020;
+
+    font-size:.9rem;
+
+    margin-top:.35rem;
+
+    display:none;
+
+}
+
+.cta{
+
+    width:100%;
+
+    min-height:52px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:var(--primary);
+
+    color:#fff;
+
+    font-weight:700;
+
+}
+
+.cta:hover{
+
+    background:var(--primary-dark);
+
+}
+
+.cta:focus-visible{
+
+    outline:3px solid #9fd0ff;
+
+}
+
+/* ========================= */
+
+.reassurance{
+
+    font-size:.9rem;
+
+    margin-top:1rem;
+
+    color:var(--muted);
+
+}
+
+/* ========================= */
+
+.trust{
+
+    padding-bottom:3rem;
+
+}
+
+.trust-grid{
+
+    display:grid;
+
+    gap:1rem;
+
+}
+
+.trust-item{
+
+    background:#fff;
+
+    padding:1.2rem;
+
+    border-radius:12px;
+
+    border:1px solid var(--border);
+
+}
+
+.trust-item h3{
+
+    margin-top:0;
+
+    margin-bottom:.5rem;
+
+    font-size:1.05rem;
+
+}
+
+.trust-item p{
+
+    margin:0;
+
+    color:var(--muted);
+
+}
+
+/* ========================= */
+
+.process{
+
+    padding-bottom:3rem;
+
+}
+
+.steps{
+
+    display:grid;
+
+    gap:1rem;
+
+}
+
+.step{
+
+    background:#fff;
+
+    padding:1.2rem;
+
+    border-radius:12px;
+
+    border:1px solid var(--border);
+
+}
+
+.step-number{
+
+    display:inline-flex;
+
+    width:34px;
+    height:34px;
+
+    border-radius:50%;
+
+    align-items:center;
+    justify-content:center;
+
+    background:var(--primary);
+
+    color:#fff;
+
+    font-weight:700;
+
+    margin-bottom:.75rem;
+
+}
+
+.step h3{
+
+    margin:.25rem 0;
+
+}
+
+.step p{
+
+    margin:0;
+
+    color:var(--muted);
+
+}
+
+/* ===== CONTINUES IN PART 1B ===== */
+/* ==========================================================
+   FAQ / Bottom CTA
+========================================================== */
+
+.faq{
+
+    padding-bottom:3rem;
+
+}
+
+.faq h2{
+
+    margin-bottom:1.25rem;
+
+}
+
+.faq-item{
+
+    background:#fff;
+
+    border:1px solid var(--border);
+
+    border-radius:12px;
+
+    padding:1rem 1.2rem;
+
+    margin-bottom:1rem;
+
+}
+
+.faq-item h3{
+
+    margin:.15rem 0 .55rem;
+
+    font-size:1rem;
+
+}
+
+.faq-item p{
+
+    margin:0;
+
+    color:var(--muted);
+
+}
+
+/* ==========================================================
+   Footer
+========================================================== */
+
+footer{
+
+    background:#fff;
+
+    border-top:1px solid var(--border);
+
+    margin-top:1rem;
+
+}
+
+.footer{
+
+    padding:
+
+        1.4rem
+        0;
+
+    text-align:center;
+
+    font-size:.92rem;
+
+    color:var(--muted);
+
+}
+
+/* ==========================================================
+   THANK YOU STATE
+========================================================== */
+
+.thank-you{
+
+    text-align:center;
+
+    padding:
+
+        1rem
+        .5rem;
+
+}
+
+.thank-you h2{
+
+    margin-top:0;
+
+    color:var(--accent);
+
+}
+
+.thank-you p{
+
+    color:var(--muted);
+
+}
+
+/* ==========================================================
+   Tablet Layout
+========================================================== */
+
+@media (min-width:768px){
+
+.hero-grid{
+
+    grid-template-columns:
+
+        1.15fr
+        .85fr;
+
+    align-items:center;
+
+}
+
+.trust-grid{
+
+    grid-template-columns:
+
+        repeat(3,1fr);
+
+}
+
+.steps{
+
+    grid-template-columns:
+
+        repeat(3,1fr);
+
+}
+
+}
+
+/* ==========================================================
+   Desktop
+========================================================== */
+
+@media (min-width:1024px){
+
+.hero{
+
+    padding:
+
+        4rem
+        0;
+
+}
+
+.hero-copy{
+
+    padding-right:2rem;
+
+}
+
+.hero-copy p{
+
+    max-width:650px;
+
+}
+
+}
+
+/* ==========================================================
+   Small Mobile
+========================================================== */
+
+@media (max-width:380px){
+
+.hero-copy h1{
+
+    font-size:1.8rem;
+
+}
+
+.card{
+
+    padding:1.15rem;
+
+}
+
+}
+
+/* ==========================================================
+   Reduced Motion
+========================================================== */
+
+@media (prefers-reduced-motion:reduce){
+
+*{
+
+    animation:none!important;
+
+    transition:none!important;
+
+    scroll-behavior:auto!important;
+
+}
+
+}
+
+/* ==========================================================
+   Print
+========================================================== */
+
+@media print{
+
+body{
+
+    background:#fff;
+
+}
+
+.card,
+.step,
+.trust-item,
+.faq-item{
+
+    box-shadow:none;
+
+}
+
+button{
+
+    display:none;
+
+}
+
+}
+
+/* ==========================================================
+   END CSS
+========================================================== */
+
+</style>
+</head>
+
+<body>
+
+<a
+class="skip-link"
+href="#main">
+Skip to main content
+</a>
+
+<header>
+
+<div class="container nav">
+
+<div class="logo">
+OrthoNow
+</div>
+
+<div class="location">
+9 Orthopaedic Clinics • Bengaluru
+</div>
+
+</div>
+
+</header>
+
+<main id="main">
+
+<section class="faq">
+
+<div class="container">
+
+<h2>
+Common Questions
+</h2>
+
+<div class="faq-item">
+
+<h3>
+How soon will someone contact me?
+</h3>
+
+<p>
+Our team aims to call you during working hours after receiving your enquiry.
+</p>
+
+</div>
+
+<div class="faq-item">
+
+<h3>
+Can I choose the clinic later?
+</h3>
+
+<p>
+Yes. During the callback we'll help you choose the most convenient OrthoNow clinic.
+</p>
+
+</div>
+
+<div class="faq-item">
+
+<h3>
+Is submitting this form an appointment confirmation?
+</h3>
+
+<p>
+No. This form requests a callback so we can schedule a consultation that suits you.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<div class="container footer">
+
+© 2026 OrthoNow • Orthopaedic Consultation Landing Page
+
+</div>
+
+</footer>
+
+<script>
+
+/* JavaScript will be added in Part 2 */
+
+</script>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</style>
+</head>
+
+<body>
+
+<a href="#main" class="skip-link">
+Skip to main content
+</a>
+
+<header>
+
+<div class="container nav">
+
+<div class="logo">
+OrthoNow
+</div>
+
+<div class="location">
+9 Orthopaedic Clinics • Bengaluru
+</div>
+
+</div>
+
+</header>
+
+<main id="main">
+
+<section class="hero">
+
+<div class="container hero-grid">
+
+<div class="hero-copy">
+
+<h1>
+Get an expert orthopaedic opinion for knee or back pain.
+</h1>
+
+<p>
+Persistent pain shouldn't slow down your work or daily routine.
+Book a consultation with an experienced orthopaedic specialist and receive guidance on the next best step for your recovery.
+</p>
+
+<ul class="highlights">
+
+<li>
+<span class="check">✓</span>
+<span>Experienced orthopaedic specialists across Bengaluru.</span>
+</li>
+
+<li>
+<span class="check">✓</span>
+<span>Convenient appointment scheduling for working professionals.</span>
+</li>
+
+<li>
+<span class="check">✓</span>
+<span>9 clinic locations for easier access.</span>
+</li>
+
+</ul>
+
+</div>
+
+<aside
+class="card"
+aria-labelledby="consultation-heading"
+>
+
+<h2 id="consultation-heading">
+Book Your Consultation
+</h2>
+
+<p>
+Complete the short form below and our team will contact you to schedule your consultation.
+</p>
+
+<form
+id="consultationForm"
+novalidate
+>
+
+<div class="form-group">
+
+<label for="name">
+Full Name
+</label>
+
+<input
+id="name"
+name="name"
+type="text"
+autocomplete="name"
+required
+>
+
+<div
+class="error"
+id="nameError"
+aria-live="polite"
+>
+Please enter your name.
+</div>
+
+</div>
+
+<div class="form-group">
+
+<label for="phone">
+Mobile Number
+</label>
+
+<input
+id="phone"
+name="phone"
+type="tel"
+inputmode="numeric"
+autocomplete="tel"
+maxlength="10"
+required
+>
+
+<div
+class="error"
+id="phoneError"
+aria-live="polite"
+>
+Enter a valid 10-digit mobile number.
+</div>
+
+</div>
+
+<button
+class="cta"
+type="submit"
+>
+Book Consultation
+</button>
+
+<p class="reassurance">
+No payment required. We'll call you to confirm a suitable appointment time.
+</p>
+
+</form>
+
+<div
+id="thankYouState"
+hidden
+aria-live="polite"
+>
+</div>
+
+</aside>
+
+</div>
+
+</section>
+
+<section class="trust">
+
+<div class="container">
+
+<div class="trust-grid">
+
+<article class="trust-item">
+
+<h3>
+Why patients choose OrthoNow
+</h3>
+
+<p>
+Dedicated orthopaedic clinics focused on bone, joint and spine care.
+</p>
+
+</article>
+
+<article class="trust-item">
+
+<h3>
+Convenient access
+</h3>
+
+<p>
+9 clinic locations helping professionals receive care closer to work or home.
+</p>
+
+</article>
+
+<article class="trust-item">
+
+<h3>
+Simple booking
+</h3>
+
+<p>
+Submit your details once and our team will contact you to arrange your consultation.
+</p>
+
+</article>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="process">
+
+<div class="container">
+
+<h2>
+What happens next?
+</h2>
+
+<div class="steps">
+
+<div class="step">
+
+<div class="step-number">
+1
+</div>
+
+<h3>
+Submit your request
+</h3>
+
+<p>
+Share your name and phone number.
+</p>
+
+</div>
+
+<div class="step">
+
+<div class="step-number">
+2
+</div>
+
+<h3>
+Receive a callback
+</h3>
+
+<p>
+Our team will confirm your preferred appointment slot.
+</p>
+
+</div>
+
+<div class="step">
+
+<div class="step-number">
+3
+</div>
+
+<h3>
+Meet the specialist
+</h3>
+
+<p>
+Visit the nearest clinic for your consultation.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<script>
+    
+/* ==========================================================
+   ORTHONOW LANDING PAGE
+   Form Handling + GTM + Thank You State
+   ========================================================== */
+
+(() => {
+    'use strict';
+
+    // -------------------------------------------------------
+    // DOM Elements
+    // -------------------------------------------------------
+
+    const form = document.getElementById('consultationForm');
+
+    const nameInput = document.getElementById('name');
+    const phoneInput = document.getElementById('phone');
+
+    const nameError = document.getElementById('nameError');
+    const phoneError = document.getElementById('phoneError');
+
+    const thankYouState = document.getElementById('thankYouState');
+
+    // -------------------------------------------------------
+    // Utilities
+    // -------------------------------------------------------
+
+    const showError = (element, message) => {
+        element.textContent = message;
+        element.style.display = 'block';
+    };
+
+    const hideError = (element) => {
+        element.style.display = 'none';
+    };
+
+    const validateName = () => {
+        const value = nameInput.value.trim();
+
+        if (value.length < 2) {
+            showError(nameError, 'Please enter your full name.');
+            return false;
+        }
+
+        hideError(nameError);
+        return true;
+    };
+
+    const validatePhone = () => {
+
+        const digits = phoneInput.value.replace(/\D/g, '');
+
+        if (!/^[6-9]\d{9}$/.test(digits)) {
+
+            showError(
+                phoneError,
+                'Please enter a valid 10-digit Indian mobile number.'
+            );
+
+            return false;
+        }
+
+        hideError(phoneError);
+        return true;
+    };
+
+    // -------------------------------------------------------
+    // Live Validation
+    // -------------------------------------------------------
+
+    nameInput.addEventListener('input', validateName);
+    phoneInput.addEventListener('input', validatePhone);
+
+    // -------------------------------------------------------
+    // GTM Event
+    // -------------------------------------------------------
+
+    const pushDataLayer = () => {
+
+        window.dataLayer = window.dataLayer || [];
+
+        const eventObject = {
+
+            event: 'consultation_form_submitted',
+
+            form_name: 'consultation_booking',
+
+            clinic_city: 'Bengaluru',
+
+            page_type: 'landing_page',
+
+            submission_method: 'manual_form'
+
+        };
+
+        window.dataLayer.push(eventObject);
+
+        console.log(
+            'GTM dataLayer push:',
+            eventObject
+        );
+    };
+
+    // -------------------------------------------------------
+    // Thank You State
+    // -------------------------------------------------------
+
+    const renderThankYou = (name) => {
+
+        form.hidden = true;
+
+        thankYouState.hidden = false;
+
+        thankYouState.className = 'thank-you';
+
+        thankYouState.innerHTML = `
+            <h2>
+                Thank you, ${name}!
+            </h2>
+
+            <p>
+                Your consultation request has been received.
+            </p>
+
+            <p>
+                Our scheduling team will call you shortly
+                to confirm a convenient appointment.
+            </p>
+        `;
+    };
+
+    // -------------------------------------------------------
+    // Submit
+    // -------------------------------------------------------
+
+    form.addEventListener('submit', (event) => {
+
+        event.preventDefault();
+
+        const validName = validateName();
+        const validPhone = validatePhone();
+
+        if (!validName || !validPhone) {
+
+            const firstInvalid = !validName
+                ? nameInput
+                : phoneInput;
+
+            firstInvalid.focus();
+
+            return;
+        }
+
+        pushDataLayer();
+
+        renderThankYou(
+            nameInput.value.trim()
+        );
+
+    });
+
+})();
+</script>
